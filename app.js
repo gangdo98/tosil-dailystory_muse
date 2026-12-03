@@ -287,6 +287,36 @@ document.getElementById("shareProfileBtn").addEventListener("click", function(){
   shareText(location.href.split("#")[0], "다이어리 링크를 복사했어요");
 });
 
+/* ---------- 상단바 높이 → 탭 붙는 자리 / 플로팅 버튼 ---------- */
+function syncTopbarHeight(){
+  var bar = document.querySelector(".topbar");
+  if (!bar) return;
+  document.documentElement.style.setProperty("--topbar-h", bar.offsetHeight + "px");
+}
+syncTopbarHeight();
+window.addEventListener("resize", syncTopbarHeight);
+window.addEventListener("load", syncTopbarHeight);
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(syncTopbarHeight).catch(function(){});
+}
+
+/* 위로 가기 버튼: 조금 내리면 나타나고, 누르면 맨 위로 부드럽게 */
+(function(){
+  var fabTop = document.getElementById("fabTop");
+  if (!fabTop) return;
+  function onScroll(){
+    fabTop.classList.toggle("is-on", (window.scrollY || document.documentElement.scrollTop || 0) > 240);
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  fabTop.addEventListener("click", function(e){
+    e.preventDefault();
+    try { window.scrollTo({ top: 0, behavior: "smooth" }); }
+    catch(err){ window.scrollTo(0, 0); }
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+  });
+})();
+
 /* ---------- 시작 ---------- */
 document.getElementById("topDday").textContent = todayDday();
 document.getElementById("statDday").textContent = todayDday();

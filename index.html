@@ -3,14 +3,33 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#FBF6EC">
+<meta name="robots" content="noindex, nofollow">
 <title>토실토실 아기토실이 · 토실 다이어리</title>
 <meta name="description" content="아직 태어나기 전 이야기 — 배 속 토실이 일기. 출산 예정일 2027년 4월 12일.">
+<link rel="icon" href="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%23DFF0E8'/%3E%3Ctext x='50' y='72' font-size='54' text-anchor='middle'%3E%F0%9F%90%A3%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261204a">
 </head>
 <body>
-<div class="app">
+<div class="app" id="top">
+
+  <!-- ───────── 상단 이동 버튼 (기존 페이지와 같은 자리) ───────── -->
+  <div class="navrow">
+    <a class="backbtn" href="https://gangdo98.github.io/daily/" aria-label="일상생활 페이지로 돌아가기">
+      <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+      <span>일상생활</span>
+    </a>
+    <a class="homebtn" href="https://gangdo98.github.io/" aria-label="메인 포털로 돌아가기">
+      <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 3.2 3 10.6h2.4V20h5.1v-5.4h3V20h5.1v-9.4H21L12 3.2Z"/></svg>
+      <span>메인</span>
+    </a>
+  </div>
+
   <header class="topbar">
     <div class="topbar__inner">
       <span class="topbar__logo">토실 다이어리</span>
@@ -20,10 +39,10 @@
 
   <section class="profile">
     <div class="profile__banner">
-      <img src="assets/cover.png" alt="토실토실 아기토실이 표지" class="profile__banner-img">
+      <img src="assets/cover.png" alt="토실토실 아기토실이 표지" class="profile__banner-img" width="1600" height="1600" decoding="async">
     </div>
     <div class="profile__body">
-      <img class="profile__avatar" src="https://gangdo98.github.io/assets/tosili/poses-muse/001.png" alt="토실이">
+      <img class="profile__avatar" src="https://gangdo98.github.io/assets/tosili/poses-muse/001.png" alt="토실이" width="76" height="76" loading="lazy">
       <h1 class="profile__name">토실이네</h1>
       <p class="profile__handle">@tosil_dailystory · 토실토실 아기토실이</p>
       <p class="profile__bio">아직 태어나기 전 이야기 · 배 속 토실이 일기<br>출산 예정일 2027.04.12 · 시즌 2는 출생 후 첫 1년</p>
@@ -33,16 +52,16 @@
         <span><b id="statDday">D-130</b></span>
       </div>
       <div class="profile__actions">
-        <button class="btn btn--primary" id="followBtn">팔로우</button>
-        <button class="btn" id="shareProfileBtn">공유하기</button>
+        <button class="btn btn--primary" id="followBtn" type="button">팔로우</button>
+        <button class="btn" id="shareProfileBtn" type="button">공유하기</button>
       </div>
     </div>
   </section>
 
   <nav class="tabs" role="tablist">
-    <button class="tab is-active" data-tab="grid" role="tab">그리드</button>
-    <button class="tab" data-tab="feed" role="tab">피드</button>
-    <button class="tab" data-tab="about" role="tab">소개</button>
+    <button class="tab is-active" data-tab="grid" role="tab" type="button">그리드</button>
+    <button class="tab" data-tab="feed" role="tab" type="button">피드</button>
+    <button class="tab" data-tab="about" role="tab" type="button">소개</button>
   </nav>
 
   <main>
@@ -78,31 +97,47 @@
   </main>
 
   <footer class="footer">
-    토실토실 아기토실이 · 아직 태어나기 전 이야기 · 출산 예정일 2027.04.12
+    <p class="footer__note">토실토실 아기토실이 · 아직 태어나기 전 이야기 · 출산 예정일 2027.04.12</p>
+    <p class="footer__links">
+      <a href="https://gangdo98.github.io/daily/">일상생활</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/playroom/">놀이방</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/emoticon/">이모티콘</a>
+      <span aria-hidden="true">·</span>
+      <a href="https://gangdo98.github.io/">메인</a>
+    </p>
   </footer>
 </div>
+
+<!-- ───────── 하단 플로팅 버튼 (홈 · 위로) ───────── -->
+<a class="fab fab--top" id="fabTop" href="#top" aria-label="맨 위로">
+  <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</a>
+<a class="fab fab--home" href="https://gangdo98.github.io/" aria-label="메인 포털로">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.6 10.5 12 3.4l8.4 7.1"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.9 20v-5.4h4.2V20"/></svg>
+</a>
 
 <div class="modal" id="postModal" aria-hidden="true">
   <div class="modal__backdrop" data-close></div>
   <div class="modal__card" role="dialog" aria-modal="true" aria-label="에피소드 보기">
-    <button class="modal__close" data-close aria-label="닫기">✕</button>
+    <button class="modal__close" data-close aria-label="닫기" type="button">✕</button>
     <div class="carousel" id="modalCarousel"></div>
     <div class="modal__body">
       <h2 class="modal__title" id="modalTitle"></h2>
       <p class="modal__caption" id="modalCaption"></p>
       <p class="modal__meta" id="modalMeta"></p>
       <div class="modal__actions">
-        <button class="action" id="modalLike"><span class="action__label">♡ 좋아요</span><span class="action__count">0</span></button>
-        <button class="action action--x" id="shareX">𝕏에 올리기</button>
-        <button class="action action--ig" id="shareIG">인스타에 올리기</button>
-        <button class="action action--tt" id="shareTT">틱톡에 올리기</button>
+        <button class="action" id="modalLike" type="button"><span class="action__label">♡ 좋아요</span><span class="action__count">0</span></button>
+        <button class="action action--x" id="shareX" type="button">𝕏에 올리기</button>
+        <button class="action action--ig" id="shareIG" type="button">인스타에 올리기</button>
+        <button class="action action--tt" id="shareTT" type="button">틱톡에 올리기</button>
       </div>
-      <p class="modal__note">인스타는 계정을 연결하면 Muse가 직접 올려줄 수도 있어요. 𝕏·틱톡은 앱에서 사진을 첨부해서 올려요.</p>
     </div>
   </div>
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js"></script>
+<script src="app.js?v=20261204a"></script>
 </body>
 </html>
