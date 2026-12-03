@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>토실토실 아기토실이 · 토실 다이어리</title>
+<meta name="description" content="아직 태어나기 전 이야기 — 배 속 토실이 일기. 출산 예정일 2027년 4월 12일.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="topbar__inner">
+      <span class="topbar__logo">토실 다이어리</span>
+      <span class="topbar__dday" id="topDday">D-130</span>
+    </div>
+  </header>
+
+  <section class="profile">
+    <div class="profile__banner">
+      <img src="assets/cover.png" alt="토실토실 아기토실이 표지" class="profile__banner-img">
+    </div>
+    <div class="profile__body">
+      <img class="profile__avatar" src="https://gangdo98.github.io/assets/tosili/poses-muse/001.png" alt="토실이">
+      <h1 class="profile__name">토실이네</h1>
+      <p class="profile__handle">@tosil_dailystory · 토실토실 아기토실이</p>
+      <p class="profile__bio">아직 태어나기 전 이야기 · 배 속 토실이 일기<br>출산 예정일 2027.04.12 · 시즌 2는 출생 후 첫 1년</p>
+      <div class="profile__stats">
+        <span><b id="statEpisodes">0</b> 에피소드</span>
+        <span><b id="statLikes">0</b> 좋아요</span>
+        <span><b id="statDday">D-130</b></span>
+      </div>
+      <div class="profile__actions">
+        <button class="btn btn--primary" id="followBtn">팔로우</button>
+        <button class="btn" id="shareProfileBtn">공유하기</button>
+      </div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab is-active" data-tab="grid" role="tab">그리드</button>
+    <button class="tab" data-tab="feed" role="tab">피드</button>
+    <button class="tab" data-tab="about" role="tab">소개</button>
+  </nav>
+
+  <main>
+    <section id="tab-grid" class="tabpage is-active">
+      <div id="grid" class="grid"></div>
+      <p class="feed__end">사진을 누르면 크게 보고, 바로 공유할 수 있어요</p>
+    </section>
+
+    <section id="tab-feed" class="tabpage">
+      <div id="feed" class="feed"></div>
+      <p class="feed__end">— 다음 에피소드는 토실이가 정해요 —</p>
+    </section>
+
+    <section id="tab-about" class="tabpage">
+      <div class="card about">
+        <h2>이 다이어리는</h2>
+        <p>토실이는 아직 태어나지 않은 아기예요. 출산 예정일은 <b>2027년 4월 12일</b>이고, 지금은 엄마 배 속에서 이야기를 듣고, 발로 대답하고, 꿈을 꾸고 있어요.</p>
+        <p>이곳은 그 이야기를 인스타·엑스처럼 피드로 모아두는 곳이에요. 한 화씩 천천히 올라와요.</p>
+        <h2>등장인물</h2>
+        <ul class="about__cast">
+          <li><b>토실이</b> — 세이지 민트 병아리. 크레용 낙서체. 이 다이어리의 주인공.</li>
+          <li><b>아빠</b> — 토실이의 큰 버전. 부리가 조금 더 길고, 머리털 4개, 민트색이 더 진해요. 선으로만 그려요.</li>
+          <li><b>엄마</b> — 목소리와 손, 배로만 나와요. 선으로만 그려요.</li>
+        </ul>
+        <h2>형식</h2>
+        <ul class="about__formats">
+          <li><b>만화 컷</b> — 컷을 나눠 말풍선을 넣는 만화 페이지.</li>
+          <li><b>한 장 그림 요약</b> — 경계 없이 한 장에 이어지는 그림.</li>
+        </ul>
+        <p class="about__note">그림은 가족이 직접 그리고, 이야기는 가족이 짜요. 토실이는 개인 가족 캐릭터예요.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    토실토실 아기토실이 · 아직 태어나기 전 이야기 · 출산 예정일 2027.04.12
+  </footer>
+</div>
+
+<div class="modal" id="postModal" aria-hidden="true">
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__card" role="dialog" aria-modal="true" aria-label="에피소드 보기">
+    <button class="modal__close" data-close aria-label="닫기">✕</button>
+    <div class="carousel" id="modalCarousel"></div>
+    <div class="modal__body">
+      <h2 class="modal__title" id="modalTitle"></h2>
+      <p class="modal__caption" id="modalCaption"></p>
+      <p class="modal__meta" id="modalMeta"></p>
+      <div class="modal__actions">
+        <button class="action" id="modalLike"><span class="action__label">♡ 좋아요</span><span class="action__count">0</span></button>
+        <button class="action action--x" id="shareX">𝕏에 올리기</button>
+        <button class="action action--ig" id="shareIG">인스타에 올리기</button>
+        <button class="action action--tt" id="shareTT">틱톡에 올리기</button>
+      </div>
+      <p class="modal__note">인스타는 계정을 연결하면 Muse가 직접 올려줄 수도 있어요. 𝕏·틱톡은 앱에서 사진을 첨부해서 올려요.</p>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body>
+</html>
