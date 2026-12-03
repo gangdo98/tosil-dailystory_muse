@@ -6,7 +6,8 @@
 - 라이브: https://gangdo98.github.io/tosil-dailystory_muse/ (Pages 켠 뒤)
 - 제목: 토실토실 아기토실이 / 부제목: 아직 태어나기 전 이야기 D-130일
 - 출산 예정일: 2027-04-12 (이 날짜 기준으로 D-day 자동 계산)
-- Firebase: `tosil_story/dailystory_muse/` (좋아요 수만 저장, 실패 시 이 기기에만 저장)
+- Firebase: 없음 (2026-12-04 좋아요 기능을 빼면서 연결 해제 — 이제는 에피소드 데이터만으로 동작)
+- 이미지 저장: 모달·피드 카드의 `이미지 저장` 버튼 → 지금 보고 있는 그림을 파일로 저장 (여러 장이면 `전체 저장`)
 
 ## 디자인
 
@@ -29,8 +30,8 @@
 ## 파일
 
 - `index.html` — 프로필 + 탭(그리드/피드/소개) + 게시물 상세 모달 + SNS 공유 버튼
-- `styles.css` — 인스타 스타일 3단 그리드, 모달, 피드 카드, 캐러셀(좌우 넘기기), 좋아요 버튼
-- `app.js` — 에피소드 데이터, D-day 계산, 좋아요(Firebase REST + localStorage), 그리드/모달, SNS 공유
+- `styles.css` — 인스타 스타일 3단 그리드, 모달, 피드 카드, 캐러셀(좌우 넘기기), 이미지 저장 버튼
+- `app.js` — 에피소드 데이터, D-day 계산, 이미지 저장(fetch→blob→a[download]), 그리드/모달, SNS 공유
 - `assets/` — 에피소드 이미지 (PNG)
   - `cover.png` — 표지 (토실토실 아기토실이)
   - `ep1-manga.png` — 1화 만화 컷 (아빠 목소리)

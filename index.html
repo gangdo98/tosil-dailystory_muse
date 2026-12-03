@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap">
-<link rel="stylesheet" href="styles.css?v=20261204a">
+<link rel="stylesheet" href="styles.css?v=20261204b">
 </head>
 <body>
 <div class="app" id="top">
@@ -48,7 +48,6 @@
       <p class="profile__bio">아직 태어나기 전 이야기 · 배 속 토실이 일기<br>출산 예정일 2027.04.12 · 시즌 2는 출생 후 첫 1년</p>
       <div class="profile__stats">
         <span><b id="statEpisodes">0</b> 에피소드</span>
-        <span><b id="statLikes">0</b> 좋아요</span>
         <span><b id="statDday">D-130</b></span>
       </div>
       <div class="profile__actions">
@@ -67,7 +66,7 @@
   <main>
     <section id="tab-grid" class="tabpage is-active">
       <div id="grid" class="grid"></div>
-      <p class="feed__end">사진을 누르면 크게 보고, 바로 공유할 수 있어요</p>
+      <p class="feed__end">사진을 누르면 크게 보고, 이미지 저장·공유를 할 수 있어요</p>
     </section>
 
     <section id="tab-feed" class="tabpage">
@@ -128,7 +127,8 @@
       <p class="modal__caption" id="modalCaption"></p>
       <p class="modal__meta" id="modalMeta"></p>
       <div class="modal__actions">
-        <button class="action" id="modalLike" type="button"><span class="action__label">♡ 좋아요</span><span class="action__count">0</span></button>
+        <button class="action action--save" id="modalSave" type="button"><svg class="action__icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v10"/><path d="M8 10.5l4 4 4-4"/><path d="M5 18.5h14"/></svg><span class="action__label">이미지 저장</span></button>
+        <button class="action action--save" id="modalSaveAll" type="button" hidden><span id="modalSaveAllLabel">전체 저장</span></button>
         <button class="action action--x" id="shareX" type="button">𝕏에 올리기</button>
         <button class="action action--ig" id="shareIG" type="button">인스타에 올리기</button>
         <button class="action action--tt" id="shareTT" type="button">틱톡에 올리기</button>
@@ -138,6 +138,6 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
-<script src="app.js?v=20261204a"></script>
+<script src="app.js?v=20261204b"></script>
 </body>
 </html>

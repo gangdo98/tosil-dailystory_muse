@@ -105,8 +105,13 @@ a{color:var(--mint-deep);text-decoration:none}
 .post__actions{display:flex;gap:6px;padding:10px 12px;border-top:1px solid var(--line)}
 .action{font:inherit;font-size:14px;font-weight:700;padding:7px 12px;border-radius:999px;
   border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink);
+  display:inline-flex;align-items:center;gap:5px;line-height:1.3;
   -webkit-tap-highlight-color:transparent}
-.action.is-liked{border-color:#E0657A;color:#E0657A;background:#FDF0F2}
+.action:disabled{opacity:.6;cursor:default}
+.action__icon{flex:none}
+.action--save{border-color:rgba(47,127,104,.45);color:var(--mint-deep);background:var(--mint-soft)}
+.action--save:hover{border-color:var(--mint)}
+.action.is-done{border-color:var(--mint);color:#fff;background:var(--mint)}
 .action__count{font-weight:400;color:var(--muted);margin-left:2px}
 .feed__end{text-align:center;color:var(--muted);font-size:13px;margin-top:22px}
 
@@ -135,6 +140,7 @@ a{color:var(--mint-deep);text-decoration:none}
 .modal__caption{font-size:15px;margin-top:6px;word-break:keep-all}
 .modal__meta{font-size:13px;color:var(--muted);margin-top:6px}
 .modal__actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.modal__actions .action[hidden]{display:none}
 .action--x{border-color:#000;color:#000}
 .action--ig{border-color:#C13584;color:#C13584}
 .action--tt{border-color:#25F4EE;color:#111}
