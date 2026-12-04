@@ -213,3 +213,69 @@ a{color:var(--mint-deep);text-decoration:none}
   html{scroll-behavior:auto}
   .fab,.toast{transition:none}
 }
+
+/* ───────── 직접 올리기 (2026-12-04) ───────── */
+.profile__actions{flex-wrap:wrap}
+.btn--write{display:inline-flex;align-items:center;gap:6px;background:var(--mint-soft);
+  border-color:rgba(47,127,104,.35);color:var(--mint-deep)}
+.btn--write:hover{background:#DCEFE8}
+.btn:disabled{opacity:.55;cursor:default}
+
+.sync{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;color:var(--muted)}
+.sync__dot{width:7px;height:7px;border-radius:50%;background:#C9C2B4;box-shadow:0 0 0 3px rgba(201,194,180,.16);flex:none}
+.sync[data-state="on"] .sync__dot{background:var(--mint-light);box-shadow:0 0 0 3px rgba(95,185,156,.18)}
+.sync[data-state="err"] .sync__dot{background:#D98A7A;box-shadow:0 0 0 3px rgba(217,138,122,.18)}
+
+/* 글 없는 그림도, 그림 없는 글도 같은 자리에 */
+.grid__item--text{background:var(--mint-soft);display:flex;align-items:center;justify-content:center}
+.grid__ph{font-size:34px;opacity:.9;line-height:1}
+.post__ph{background:linear-gradient(135deg,var(--mint-soft),#FBF6EC);display:flex;
+  align-items:center;justify-content:center;font-size:54px;padding:30px 0}
+.modal__ph{background:linear-gradient(135deg,var(--mint-soft),#FBF6EC);display:flex;
+  align-items:center;justify-content:center;font-size:64px;padding:44px 0}
+.post__title{cursor:pointer}
+
+/* 왼쪽 아래 연필 버튼 */
+.fab--write{left:16px;width:48px;height:48px;background:var(--mint);border-color:var(--mint);color:#fff;
+  box-shadow:0 8px 20px -8px rgba(36,94,78,.65)}
+
+/* 작성 모달 */
+.modal__card--write{max-width:560px}
+.write{padding:22px 18px 22px}
+.write__title{font-family:var(--serif);font-size:21px;color:var(--mint);letter-spacing:-.02em}
+.write__hint{font-size:12.5px;color:var(--muted);margin-top:4px}
+.write__photos{margin-top:14px}
+.write__thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:8px}
+.write__thumbs:empty{display:none;margin:0}
+.thumb{position:relative;border-radius:10px;overflow:hidden;background:var(--cream);
+  border:1px solid var(--line);aspect-ratio:1/1}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb__badge{position:absolute;left:4px;top:4px;font-size:9.5px;font-weight:700;color:#fff;
+  background:var(--mint);padding:1px 6px;border-radius:999px;line-height:1.5}
+.thumb__tools{position:absolute;right:0;bottom:0;left:0;display:flex;justify-content:flex-end;gap:2px;
+  padding:3px;background:linear-gradient(transparent,rgba(0,0,0,.45))}
+.thumb__tools button{width:22px;height:22px;border-radius:6px;border:none;background:rgba(255,255,255,.92);
+  color:var(--ink);font-size:12px;font-weight:700;cursor:pointer;line-height:1;padding:0;
+  -webkit-tap-highlight-color:transparent}
+.thumb__tools button[data-remove]{color:#B4483A}
+.thumb__tools button:disabled{opacity:.35;cursor:default}
+.btn--photo{width:100%;padding:12px;margin-top:8px;border-style:dashed;background:#fff;color:var(--mint-deep)}
+.write__note{font-size:11.5px;color:var(--muted);margin-top:6px;text-align:center}
+.write__label{display:block;font-size:13px;font-weight:700;color:var(--ink-soft);margin:16px 0 6px}
+.write__input,.write__area{width:100%;font:inherit;font-size:15px;padding:11px 13px;border-radius:12px;
+  border:1px solid var(--line);background:#fff;color:var(--ink)}
+.write__area{resize:vertical;min-height:96px;line-height:1.55}
+.write__input:focus,.write__area:focus{outline:none;border-color:var(--mint-light);
+  box-shadow:0 0 0 3px rgba(95,185,156,.15)}
+.write__daterow{display:flex;gap:10px;align-items:center}
+.write__date{flex:1;min-width:0}
+.write__dday{font-size:12.5px;font-weight:700;color:var(--mint);background:var(--mint-soft);
+  padding:5px 12px;border-radius:999px;white-space:nowrap}
+.write__actions{display:flex;gap:8px;margin-top:20px}
+.write__actions .btn{flex:1;padding:12px}
+.write__status{font-size:12px;color:var(--muted);margin-top:10px;min-height:16px;text-align:center}
+
+/* 삭제 버튼 (직접 올린 글에만) */
+.action--del{border-color:rgba(180,72,58,.4);color:#B4483A}
+.action--del[hidden]{display:none}
+.action--del.is-armed{background:#B4483A;border-color:#B4483A;color:#fff}
